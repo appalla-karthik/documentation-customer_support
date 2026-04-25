@@ -12,6 +12,8 @@ From the criteria you shared, the submission should show:
 - usage of OpenEnv
 - a minimal training script or notebook using Unsloth or HF TRL
 - a short public-facing explanation asset such as a mini-blog or short video
+- a hosted Hugging Face Space link in the README
+- observable training evidence such as curves, metrics, or before/after behavior
 
 ## How this project already satisfies part of that
 
@@ -23,17 +25,19 @@ The current repo already gives you:
 - local inference pipeline
 - validation workflow
 - data-generation tools
+- a minimal Unsloth + TRL notebook in `notebooks/triageos_training_colab.ipynb`
+- a train-and-evaluate script for before/after environment metrics
 
 ## What still needs to be added
 
-The biggest missing public artifact is a minimal post-training example using:
+The biggest remaining submission artifacts are now presentation and proof:
 
-- Unsloth, or
-- Hugging Face TRL
+- a linked Hugging Face Space URL
+- a concise mini-blog, short video, or slide deck
+- a README section with final before/after metrics and plots
 
-That does not need to be huge. Even a compact notebook that fine-tunes on a subset
-of synthetic data and then evaluates on the simulator would satisfy the requirement
-much better than leaving the repo as pure environment code.
+The training notebook itself already exists, so the next step is to run it or
+summarize its outputs in a judge-friendly way rather than describing it as future work.
 
 ## Mapping to the judging categories
 
@@ -73,11 +77,17 @@ You should aim to show:
 - improvement in final success rate
 
 Even a small but honest improvement curve is more convincing than broad claims.
+The strongest version is one table or plot that compares:
+
+- heuristic or baseline policy
+- lightweight trained policy
+- Unsloth or TRL-tuned policy, if available
 
 ### 4. Reward and training pipeline
 
-The project is already strong on reward logic. The next step is simply to connect
-that reward logic to a visible training pipeline and evaluation table.
+The project is already strong on reward logic and has both lightweight and Colab
+training paths. The next step is to connect those paths to a visible training table,
+saved plots, and one clear narrative about what improved after training.
 
 ## Recommended 3-minute pitch flow
 
@@ -105,7 +115,8 @@ Show evidence of learning and the future path:
 
 - before/after metrics
 - why the reward model is meaningful
-- how the environment extends to longer-horizon and multi-agent workflows
+- how delayed consequences prevent shallow shortcut behavior
+- how the environment could later extend to longer-horizon or multi-agent workflows
 
 ## Best demo narrative
 

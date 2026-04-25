@@ -78,14 +78,16 @@ single hardcoded prompt while keeping the expected behavior stable.
 look only at the final status. They also score:
 
 - correct category
-- correct priority
+- correct global queue priority
+- correct routed-team internal priority
 - correct team assignment
 - reply quality
 - escalation quality
 - correct terminal action
 - ordering of work in the hard task
 
-They also apply penalties for unsafe or overconfident behavior.
+They also apply penalties for unsafe or overconfident behavior, queue-ordering
+mistakes, SLA pressure, and downstream business-risk failures where relevant.
 
 ### 4. Environment serving
 
@@ -98,7 +100,8 @@ They also apply penalties for unsafe or overconfident behavior.
 - `GET /schema`
 
 The server also includes a browser-based UI for manually running episodes and
-inspecting raw JSON payloads.
+inspecting raw JSON payloads. It now also links directly into the Docusaurus
+documentation build under `/project-docs/`.
 
 ### 5. Inference and submission
 
@@ -113,6 +116,7 @@ It also contains:
 - model prompting logic
 - output normalization
 - safety-oriented postprocessing
+- fallback completion for missing classification fields, including both queue priority and department priority
 - structured logs for evaluator compatibility
 - run artifact generation
 

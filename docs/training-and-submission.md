@@ -14,6 +14,8 @@ hackathon submission:
 - combined training data generation
 - a lightweight classifier baseline
 - a local model-driven baseline runner
+- a trajectory dataset generator for multi-step supervision
+- an Unsloth + TRL Colab notebook
 - a competition-facing `inference.py`
 - a submission validation shell script
 
@@ -26,6 +28,8 @@ examples containing:
 - task metadata
 - policy hints
 - expected routing
+- expected queue priority
+- expected department-level internal priority
 - expected terminal actions
 - reply requirements
 - forbidden phrases
@@ -56,7 +60,9 @@ map raw support and complaint data into the project's target labels:
 - logistic regression classifier
 
 This is not the final hackathon story, but it is still useful because it proves the
-data pipeline can support measurable learning.
+data pipeline can support measurable learning. The repo also now includes a
+weighted train/eval path that can upweight the hardest task families during
+dataset assembly and evaluation runs.
 
 ## Inference entrypoint
 
@@ -84,12 +90,13 @@ interesting but also packaged with submission hygiene in mind.
 
 ## What is still missing for Round 2 minimum requirements
 
-Based on the judging criteria you shared, the biggest missing artifact is:
+The repo now clears the training-artifact requirement because it already includes
+a minimal Unsloth + TRL notebook. The highest-value remaining gaps are:
 
-- a **minimal post-training notebook or script using Unsloth or HF TRL**
-
-The repo already has enough data-generation and evaluation structure to support
-that addition, but the artifact itself is still a gap.
+- running that notebook and preserving final metrics or plots
+- linking the Hugging Face Space, blog/video, and training evidence from the README
+- packaging one compact before/after evaluation story for judges
+- showing trained improvement specifically on the hardest multi-step queue tasks, not only label accuracy
 
 ## Best post-training story for this project
 
@@ -109,6 +116,14 @@ The cleanest training story would be a staged approach:
 4. **Before/after comparison**
    Show reward curves, success rates, policy violation counts, and sample trajectory improvements.
 
+That staged story is already supported by the current repo layout:
+
+- `trajectory_dataset.py` for multi-step supervised traces
+- `train_classifier.py` for a lightweight measurable baseline
+- `train_and_evaluate.py` for before/after environment scoring
+- hard-task weighting controls in `training_data.py` and `train_and_evaluate.py`
+- `notebooks/triageos_training_colab.ipynb` for an Unsloth + TRL fine-tuning path
+
 ## Practical commands already in the repo
 
 ```bash
@@ -123,9 +138,11 @@ python inference.py
 ## Best next documentation artifact to add after this site
 
 If you want to increase hackathon readiness further, the next best asset is a short
-Colab or notebook that:
+submission page or blog post that:
 
-- loads the synthetic dataset
-- fine-tunes a small model with TRL or Unsloth
-- runs evaluation on the simulator
-- plots before versus after reward and success metrics
+- links the live Space
+- embeds one or two training plots
+- compares baseline versus trained behavior
+- shows one reward-hacking safeguard example
+- explains the two-level priority system with one concrete workflow example
+- points judges to the notebook and the repo commands they can rerun

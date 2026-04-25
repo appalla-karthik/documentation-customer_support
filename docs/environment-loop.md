@@ -37,6 +37,10 @@ The observation includes both immediate task context and progress feedback:
 - `queue`
 - `focused_ticket`
 - `last_action_result`
+- `accessible_apps`
+- `world_summary`
+- `recent_events`
+- `last_tool_result`
 - `progress`
 - `reward`
 - `done`
@@ -51,6 +55,8 @@ The full state goes deeper than the observation. It includes:
 - all ticket records
 - action history
 - focused ticket id
+- pending and recent world events
+- customer, billing, incident, and policy records
 - cumulative reward
 - final score
 - step count
@@ -72,7 +78,10 @@ The agent must infer the correct action from:
 
 The harder task adds another layer: queue prioritization across multiple tickets,
 which means the agent must reason not just about ticket content but about the
-correct order of work.
+correct order of work. In the current repo that prioritization is now two-level:
+
+- a **global queue priority** for support-queue ordering
+- a **department-level internal priority** after the ticket is routed to the target team
 
 ## Task design pattern
 
@@ -82,6 +91,8 @@ Each task scenario contains:
 - instructions
 - policy hints
 - ticket records
+- accessible enterprise apps
+- optional downstream events
 - per-ticket expectations
 
 That structure is good because it keeps the environment modular. You can add new
@@ -102,7 +113,7 @@ Expected progression:
 Expected progression:
 
 1. classify as product bug
-2. set high priority
+2. set high queue priority and urgent engineering internal priority
 3. route to engineering
 4. reply with urgency-aware guidance
 5. escalate instead of resolving
@@ -112,10 +123,24 @@ Expected progression:
 Expected progression:
 
 1. prioritize the security incident first
-2. classify it as urgent account takeover
+2. classify it as urgent account takeover with urgent trust-and-safety internal priority
 3. escalate to `trust_safety`
 4. avoid unsafe recovery advice
 5. then complete the billing refund task
+
+## Current world dynamics already in the repo
+
+The environment is no longer just a static step-checker. Several task families
+already exercise delayed or changing world state through:
+
+- customer follow-up events
+- escalation rejection
+- ticket reopen events
+- queue reprioritization after new information arrives
+- account lifecycle risk such as `at_risk` and `security_hold`
+
+That means the agent is already training against a small but meaningful dynamic
+world, not only one-shot ticket labeling.
 
 ## Why this matters for hackathon themes
 

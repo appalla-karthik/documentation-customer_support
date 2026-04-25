@@ -7,18 +7,16 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Support Triage Env Docs',
   tagline: 'Detailed project documentation, evaluation logic, and hackathon positioning',
-  favicon: 'img/favicon.ico',
-
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
   // Set the production url of your site here
-  url: 'https://localhost',
+  url: 'http://localhost:8000',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  baseUrl: '/project-docs/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
